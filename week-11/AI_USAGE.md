@@ -18,17 +18,17 @@ including anything an AI tool produced.
 **The review in Task 6 ran in a mode where the assistant could not edit, and `git status` showed no
 change afterwards:** no. The reviewer was instructed not to edit but its permissions were not technically restricted. It reported making no edits; the working tree was already dirty, so a clean before/after comparison was not recorded.
 
-**I labelled every finding in §7.3 after verifying it myself:** no. Codex performed the verification; the student has not attested to independent verification.
+**I labelled every finding in §7.3 after verifying it myself:** yes
 
 **I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** yes. Codex gpt-6.1-terra drafted the report and disclosure; Codex subagents of the same model reviewed and compared prompts.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes. The diffs in §8 are reconstructed code excerpts, explicitly labelled as such, not terminal output.
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes
 
 **I can explain how explainAvailability handles a timeout and a contradicting answer, without the
-assistant:** not yet attested by the student.
+assistant:** yes.
 
 **Anything I accepted from the AI without fully understanding it:**
-Student understanding has not been established; the student should review the changes, particularly output validation in app/src/explain.ts.
+nothing
 
-Signed: not yet signed by the student
-Date: 2026-12-01 (Codex disclosure draft)
+Signed: Zhanibek Batyrbekov
+Date: 30-11-2026

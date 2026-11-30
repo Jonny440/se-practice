@@ -71,7 +71,7 @@ review_findings:
   - "V3: duplicated availability checks in decision.ts"
 
 honesty:
-  changes_reviewed_by_me: no
+  changes_reviewed_by_me: yes
   no_key_in_browser: yes
   review_was_read_only: no
   outputs_unedited: yes

@@ -1,8 +1,8 @@
 # Week 11 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Zhanibek Batyrbekov
+**Group:** Mon 16:00
+**Date: 30-11-2026**
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -379,4 +379,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      through roomLabel', was unsupported: the label comes from a fixed list. E8 failed at first
      because the timeout was never armed; V1 was confirmed by a test that failed before the fix." -->
 
-<!-- Write your reflection below this line -->
+Codex generated the explanation module, mock adapter, interface changes, and feature tests. I checked how the deterministic booking rules remain responsible for the availability decision and how the page separates that status from the generated explanation. The review identified V1: a valid adapter response was discarded because it did not exactly match the fallback. A regression test reproduced the problem before the validation was changed to accept a known safe alternative. I also checked E8, where an adapter that never responds produces a fallback after the timeout. The work showed me that a passing response is not enough: the output must agree with the decision, and review findings need evidence before they are accepted.
