@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { availabilityReason, type ReasonCode } from "@/lib/booking";
+import { explainAvailability, mockAdapter } from "@/explain";
 import {
   CheckCircle2,
   XCircle,
@@ -87,7 +89,17 @@ export default function RoomAvailabilityChecker() {
     available: boolean;
     reason?: string;
     checked: boolean;
+    reasonCode?: ReasonCode;
   } | null>(null);
+  const [explanation, setExplanation] = useState<string | null>(null);
+  const [simulateFailure, setSimulateFailure] = useState(false);
+  const requestId = useRef(0);
+
+  function clearResult() {
+    requestId.current += 1;
+    setResult(null);
+    setExplanation(null);
+  }
 
   const selectedRoom = useMemo(
     () => ROOMS.find((r) => r.id === selectedRoomId)!,
@@ -100,6 +112,7 @@ export default function RoomAvailabilityChecker() {
   );
 
   function handleCheck() {
+    clearResult();
     const start = labelToMinutes(startLabel);
     const end = labelToMinutes(endLabel);
     const currentTime = labelToMinutes(currentTimeLabel);
@@ -123,11 +136,19 @@ export default function RoomAvailabilityChecker() {
     }
 
     const res = checkAvailability(selectedRoom, start, end, currentTime, SAMPLE_BOOKINGS);
-    setResult({ ...res, checked: true });
+    const reasonCode = availabilityReason({ start, end, now: currentTime, blocked: selectedRoom.blocked, bookings: roomBookings });
+    setResult({ ...res, checked: true, reasonCode });
   }
 
   function handleReset() {
-    setResult(null);
+    clearResult();
+  }
+
+  async function handleExplain() {
+    if (!result?.reasonCode) return;
+    const id = ++requestId.current;
+    const text = await explainAvailability({ roomLabel: selectedRoom.name, start: startLabel, end: endLabel, isAvailable: result.available, reasonCode: result.reasonCode }, simulateFailure ? async () => { throw new Error("Simulated failure"); } : mockAdapter);
+    if (id === requestId.current) setExplanation(text);
   }
 
   return (
@@ -157,7 +178,7 @@ export default function RoomAvailabilityChecker() {
               value={currentTimeLabel}
               onChange={(e) => {
                 setCurrentTimeLabel(e.target.value);
-                setResult(null);
+                clearResult();
               }}
               className="rounded-md border border-white/30 bg-white/10 px-2 py-0.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50 [color-scheme:dark]"
             />
@@ -183,7 +204,7 @@ export default function RoomAvailabilityChecker() {
                     selected={room.id === selectedRoomId}
                     onSelect={() => {
                       setSelectedRoomId(room.id);
-                      setResult(null);
+                      clearResult();
                     }}
                   />
                 ))}
@@ -211,7 +232,7 @@ export default function RoomAvailabilityChecker() {
                     value={startLabel}
                     onChange={(e) => {
                       setStartLabel(e.target.value);
-                      setResult(null);
+                      clearResult();
                     }}
                     className="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-400"
                   />
@@ -230,7 +251,7 @@ export default function RoomAvailabilityChecker() {
                     value={endLabel}
                     onChange={(e) => {
                       setEndLabel(e.target.value);
-                      setResult(null);
+                      clearResult();
                     }}
                     className="mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm transition focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-400"
                   />
@@ -322,6 +343,19 @@ export default function RoomAvailabilityChecker() {
                       </p>
                     </div>
                   </div>
+                </div>
+              )}
+
+              {result?.reasonCode && (
+                <div className="mt-4 space-y-3">
+                  <label className="flex items-center gap-2 text-sm text-gray-700">
+                    <input type="checkbox" checked={simulateFailure} onChange={(e) => { setSimulateFailure(e.target.checked); setExplanation(null); requestId.current += 1; }} />
+                    Simulate API failure
+                  </label>
+                  <button type="button" onClick={handleExplain} className="rounded-lg border border-teal-600 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50">
+                    Explain availability
+                  </button>
+                  {explanation && <div className="rounded-lg bg-gray-50 p-3 text-sm" aria-live="polite"><p className="font-semibold">Generated explanation (mock), not a booking decision</p><p className="mt-1">{explanation}</p></div>}
                 </div>
               )}
 
