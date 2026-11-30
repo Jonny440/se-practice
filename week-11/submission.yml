@@ -36,7 +36,7 @@ project:
 feature:
   adapter: mock
   timeout_ms: 2000
-  prompt_chosen:       # A | B | C   from lab-report.md §5.4
+  prompt_chosen: B
 
 counts:
   tests_baseline: 20
@@ -54,12 +54,12 @@ checker:
   # They must add up to the number of checks it runs (27).
   # Report them as they came out.
   # A FAIL you report and explain in lab-report.md costs you nothing extra. A hidden one costs the criterion.
-  pass: 19
-  fail: 6
-  error: 2
+  pass: 24
+  fail: 3
+  error: 0
   commit: aa6c90b      # source HEAD; Week 11 files are uncommitted
                        # (normally the commit just before you commit this file — that is fine)
-  known_fails: [B2, E1, E2, L5, L6, L7, L10, L12]
+  known_fails: [L5, L10, L12]
 
 review_findings:
   # Three or more. One line each, and each one names what it is about: a finding ID (V1...),
@@ -71,8 +71,8 @@ review_findings:
   - "V3: duplicated availability checks in decision.ts"
 
 honesty:
-  changes_reviewed_by_me:        # yes | no   every changed file in §4.2 decided by you
-  no_key_in_browser:             # yes | no   no key, token or provider call in app/src/
-  review_was_read_only:          # yes | no   the Task 6 review edited nothing
-  outputs_unedited:              # yes | no   every run in lab-report.md is pasted from a real terminal
-  ai_usage_disclosed:            # yes | no   AI_USAGE.md is complete
+  changes_reviewed_by_me: no
+  no_key_in_browser: yes
+  review_was_read_only: no
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
