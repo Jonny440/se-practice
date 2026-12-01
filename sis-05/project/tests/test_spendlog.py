@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -21,6 +22,13 @@ def sample():
 
 
 class ModelTests(unittest.TestCase):
+    def test_R1_non_positive_and_non_finite_amounts_are_rejected(self):
+        for text in ("-5", "0", "nan", "inf", "-inf"):
+            with self.assertRaises(ValueError, msg=text):
+                parse_amount(text)
+
+    def test_R1_a_positive_amount_still_parses(self):
+        self.assertEqual(parse_amount("12.50"), 12.5)
     def test_total_adds_amounts(self):
         self.assertEqual(reports.total(sample()), 54.0)
 

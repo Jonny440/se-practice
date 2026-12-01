@@ -23,5 +23,13 @@ def parse_date(text):
 
 
 def parse_amount(text):
-    """Return the amount as a float."""
-    return float(text)
+    """Return a positive, finite amount as a float, or raise ValueError."""
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        raise ValueError("amount must be a number, got %r" % (text,))
+    if value != value or value in (float("inf"), float("-inf")):
+        raise ValueError("amount must be a finite number, got %r" % (text,))
+    if value <= 0:
+        raise ValueError("amount must be greater than zero, got %r" % (text,))
+    return value

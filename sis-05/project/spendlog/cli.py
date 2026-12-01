@@ -38,8 +38,12 @@ def build_parser():
 
 def cmd_add(args):
     """Parse one expense, append it to the file and confirm."""
-    amount = parse_amount(args.amount)
-    when = parse_date(args.date) if args.date else date.today().isoformat()
+    try:
+        amount = parse_amount(args.amount)
+        when = parse_date(args.date) if args.date else date.today().isoformat()
+    except ValueError as error:
+        print("invalid expense: %s" % error, file=sys.stderr)
+        return 2
     expenses = storage.load(args.file)
     expenses.append(Expense(date=when, amount=amount, category=args.category, note=args.note))
     storage.save(args.file, expenses)
