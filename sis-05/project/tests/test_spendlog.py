@@ -69,6 +69,21 @@ class StorageTests(unittest.TestCase):
             self.assertEqual([item.as_dict() for item in storage.load(path)],
                              [item.as_dict() for item in sample()])
 
+    def test_R2_a_failed_save_leaves_the_previous_file_intact(self):
+        def half_write(payload, handle, **kwargs):
+            handle.write('{"version": 1, "expenses": [')
+            handle.flush()
+            raise OSError("disk full")
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "expenses.json")
+            storage.save(path, sample()[:1])
+            with mock.patch.object(storage.json, "dump", side_effect=half_write):
+                with self.assertRaises(OSError):
+                    storage.save(path, sample())
+            self.assertEqual([item.as_dict() for item in storage.load(path)],
+                             [sample()[0].as_dict()])
+
     def test_missing_file_loads_as_empty(self):
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(storage.load(os.path.join(folder, "absent.json")), [])

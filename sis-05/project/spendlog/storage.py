@@ -2,6 +2,7 @@
 
 import json
 import os
+import tempfile
 
 from .models import Expense
 
@@ -21,7 +22,19 @@ def load(path):
 
 
 def save(path, expenses):
-    """Write the expenses to path."""
+    """Write the expenses to path atomically: a failed write keeps the previous file."""
     payload = {"version": VERSION, "expenses": [item.as_dict() for item in expenses]}
-    with open(path, "w", encoding="utf-8") as handle:
-        json.dump(payload, handle, indent=2)
+    folder = os.path.dirname(os.path.abspath(path))
+    handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=folder,
+                                         prefix=".expenses-", suffix=".tmp", delete=False)
+    temporary = handle.name
+    try:
+        with handle:
+            json.dump(payload, handle, indent=2)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+        raise
