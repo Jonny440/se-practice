@@ -54,3 +54,8 @@ def to_markdown(expenses):
     for item in expenses:
         rows.append("| %s | %.2f | %s | %s |" % (item.date, item.amount, item.category, item.note))
     return "\n".join(rows) + "\n"
+
+
+# The Strategy map: one exporter per format name. Adding a format is one entry here plus its
+# function, and the CLI never learns a new branch.
+EXPORTERS = {"csv": to_csv, "json": to_json, "markdown": to_markdown}

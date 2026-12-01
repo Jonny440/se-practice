@@ -76,16 +76,7 @@ def cmd_summary(args):
 def cmd_export(args):
     """Print the stored expenses in the requested format."""
     expenses = storage.load(args.file)
-    if args.format == "csv":
-        text = reports.to_csv(expenses)
-    elif args.format == "json":
-        text = reports.to_json(expenses)
-    elif args.format == "markdown":
-        text = reports.to_markdown(expenses)
-    else:
-        print("unknown format: %s" % args.format, file=sys.stderr)
-        return 2
-    sys.stdout.write(text)
+    sys.stdout.write(reports.EXPORTERS[args.format](expenses))
     return 0
 
 
