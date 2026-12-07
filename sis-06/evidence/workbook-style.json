@@ -1,0 +1,52 @@
+{
+  "workbook": "lowcode/basket.xlsx",
+  "expected": "Helvetica Neue",
+  "pass": true,
+  "checked": {
+    "titleRanges": 1,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 1,
+    "cells": 122,
+    "ordinaryTableRows": 3
+  },
+  "titleRanges": {
+    "Basket!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    }
+  },
+  "gutters": {
+    "Basket": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    }
+  },
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [
+    "Basket!B9:H9"
+  ],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "Basket": {
+      "bodySizePt": 10,
+      "checkedCells": 89
+    }
+  },
+  "violations": {},
+  "examples": {},
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+  "printLayout": {
+    "pass": true,
+    "mismatchedParts": []
+  }
+}

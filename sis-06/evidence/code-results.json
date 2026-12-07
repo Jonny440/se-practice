@@ -1,0 +1,228 @@
+[
+  {
+    "id": "T1",
+    "expected": [
+      [
+        "Added",
+        3,
+        2
+      ]
+    ],
+    "observed": [
+      [
+        "Added",
+        3,
+        2
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T2",
+    "expected": [
+      [
+        "Added",
+        4,
+        1
+      ]
+    ],
+    "observed": [
+      [
+        "Added",
+        4,
+        1
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T3",
+    "expected": [
+      [
+        "Added",
+        0,
+        5
+      ]
+    ],
+    "observed": [
+      [
+        "Added",
+        0,
+        5
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T4",
+    "expected": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T5",
+    "expected": [
+      [
+        "Not enough stock",
+        5,
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Not enough stock",
+        5,
+        0
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T6",
+    "expected": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T7",
+    "expected": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T8",
+    "expected": [
+      [
+        "Added",
+        4,
+        1
+      ],
+      [
+        "Added",
+        3,
+        2
+      ]
+    ],
+    "observed": [
+      [
+        "Added",
+        4,
+        1
+      ],
+      [
+        "Added",
+        3,
+        2
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T9",
+    "expected": [
+      [
+        "Not enough stock",
+        0,
+        5
+      ]
+    ],
+    "observed": [
+      [
+        "Not enough stock",
+        0,
+        5
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T10",
+    "expected": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T11",
+    "expected": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "matches_expected": true
+  },
+  {
+    "id": "T12",
+    "expected": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Choose a positive whole number",
+        5,
+        0
+      ]
+    ],
+    "matches_expected": true
+  }
+]
