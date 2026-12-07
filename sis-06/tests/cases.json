@@ -1,0 +1,14 @@
+[
+  {"id":"T1","category":"normal","stock":5,"basket":0,"quantities":[2],"expected":[["Added",3,2]]},
+  {"id":"T2","category":"boundary","stock":5,"basket":0,"quantities":[1],"expected":[["Added",4,1]]},
+  {"id":"T3","category":"boundary","stock":5,"basket":0,"quantities":[5],"expected":[["Added",0,5]]},
+  {"id":"T4","category":"boundary","stock":5,"basket":0,"quantities":[0],"expected":[["Choose a positive whole number",5,0]]},
+  {"id":"T5","category":"boundary","stock":5,"basket":0,"quantities":[6],"expected":[["Not enough stock",5,0]]},
+  {"id":"T6","category":"invalid","stock":5,"basket":0,"quantities":[""],"expected":[["Choose a positive whole number",5,0]]},
+  {"id":"T7","category":"invalid","stock":5,"basket":0,"quantities":[2.5],"expected":[["Choose a positive whole number",5,0]]},
+  {"id":"T8","category":"repeated","stock":5,"basket":0,"quantities":[1,1],"expected":[["Added",4,1],["Added",3,2]]},
+  {"id":"T9","category":"error","stock":0,"basket":5,"quantities":[1],"expected":[["Not enough stock",0,5]]},
+  {"id":"T10","category":"invalid","stock":5,"basket":0,"quantities":["<script>alert(1)</script>"],"expected":[["Choose a positive whole number",5,0]]},
+  {"id":"T11","category":"invalid","stock":5,"basket":0,"quantities":[-1],"expected":[["Choose a positive whole number",5,0]]},
+  {"id":"T12","category":"invalid","stock":5,"basket":0,"quantities":["two"],"expected":[["Choose a positive whole number",5,0]]}
+]
