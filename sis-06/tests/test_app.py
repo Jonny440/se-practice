@@ -1,6 +1,7 @@
 """HTTP regression tests against temporary instances of our local application."""
 import http.client
 import json
+import socket
 from pathlib import Path
 import sys
 import threading
@@ -55,6 +56,36 @@ class HttpTests(unittest.TestCase):
                     self.assertEqual(self.handler.state, Basket(expected[1], expected[2]))
                     self.assertIn(f'id="stock">{expected[1]}<', html)
                     self.assertIn(f'id="basket">{expected[2]}<', html)
+
+    def test_incomplete_body_never_changes_stock(self):
+        with socket.create_connection(self.server.server_address, timeout=3) as client:
+            client.sendall(b"POST /add HTTP/1.0\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 20\r\n\r\nquantity=1")
+            client.shutdown(socket.SHUT_WR)
+            self.assertIn(b"400", client.recv(4096))
+        self.assertEqual(self.handler.state, Basket())
+
+    def test_slow_body_expires_and_server_recovers(self):
+        self.handler.request_timeout = 0.1
+        with socket.create_connection(self.server.server_address, timeout=3) as client:
+            client.sendall(b"POST /add HTTP/1.0\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 20\r\n\r\nquantity=1")
+            self.assertIn(b"408", client.recv(4096))
+        self.assertEqual(self.handler.state, Basket())
+        status, html = self.request("quantity=1")
+        self.assertEqual(status, 200)
+        self.assertIn("Added", html)
+        self.assertEqual(self.handler.state, Basket(4, 1))
+
+    def test_hostile_http_requests_preserve_state(self):
+        for body, headers, expected in (
+            ("quantity=1", {"Content-Type": "text/plain"}, 415),
+            ("x" * 2049, {"Content-Type": "application/x-www-form-urlencoded"}, 413),
+            ("quantity=1&quantity=1", {"Content-Type": "application/x-www-form-urlencoded"}, 400),
+            ("quantity=1", {"Content-Type": "application/x-www-form-urlencoded", "Origin": "https://example.invalid"}, 403),
+        ):
+            with self.subTest(status=expected):
+                status, html = self.request(body, headers)
+                self.assertEqual(status, expected)
+                self.assertEqual(self.handler.state, Basket())
 
 
 if __name__ == "__main__":
