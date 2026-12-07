@@ -1,8 +1,8 @@
 # SIS #06 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Zhanibek Batyrbekov
+**Group:** 2208
+**Date:** 2026-12-07
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | E commerce-shop, putting a product into a busket |
+| The feature (one line) | After tapping a button, place a product into user busket and decrease the amount in total |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | 96699 |
+| Code-based stack (language, framework) | python |
+| Low-code platform and plan | excel |
+| Assistant (tool) | Codex |
+| Exact model (with its version, or `not displayed`) | ChatGPT-6.1 Sol |
+| Environment (OS, browser, editor, runtime versions) | MacOS, safari, visual studio |
 
 ---
 
@@ -143,14 +143,18 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | stock=5, basket=0; quantities=[2] | [['Added', 3, 2]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T2 | boundary | stock=5, basket=0; quantities=[1] | [['Added', 4, 1]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T3 | boundary | stock=5, basket=0; quantities=[5] | [['Added', 0, 5]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T4 | boundary | stock=5, basket=0; quantities=[0] | [['Choose a positive whole number', 5, 0]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T5 | boundary | stock=5, basket=0; quantities=[6] | [['Not enough stock', 5, 0]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T6 | invalid | stock=5, basket=0; quantities=[''] | [['Choose a positive whole number', 5, 0]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T7 | invalid | stock=5, basket=0; quantities=[2.5] | [['Choose a positive whole number', 5, 0]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T8 | repeated | stock=5, basket=0; quantities=[1, 1] | [['Added', 4, 1], ['Added', 3, 2]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T9 | error | stock=0, basket=5; quantities=[1] | [['Not enough stock', 0, 5]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T10 | invalid | stock=5, basket=0; quantities=['<script>alert(1)</script>'] | [['Choose a positive whole number', 5, 0]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T11 | invalid | stock=5, basket=0; quantities=[-1] | [['Choose a positive whole number', 5, 0]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
+| T12 | invalid | stock=5, basket=0; quantities=['two'] | [['Choose a positive whole number', 5, 0]] | Awaiting execution | NOT RUN | Awaiting execution in Excel | NOT RUN |
 
 ---
 
