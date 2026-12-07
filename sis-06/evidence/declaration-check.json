@@ -1,0 +1,134 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 13,
+    "FAIL": 1,
+    "ERROR": 0
+  },
+  "total": 14,
+  "rows": [
+    {
+      "id": "D1",
+      "title": "schema and assignment",
+      "verdict": "PASS",
+      "message": "schema 1, assignment sis-06"
+    },
+    {
+      "id": "D2",
+      "title": "student.name and student.group",
+      "verdict": "PASS",
+      "message": "name and group filled"
+    },
+    {
+      "id": "D3",
+      "title": "student.student_id",
+      "verdict": "PASS",
+      "message": "student.student_id: 24B031689"
+    },
+    {
+      "id": "D4",
+      "title": "student.github",
+      "verdict": "PASS",
+      "message": "student.github: Jonny440"
+    },
+    {
+      "id": "D5",
+      "title": "assistant.tool",
+      "verdict": "PASS",
+      "message": "assistant.tool: Codex"
+    },
+    {
+      "id": "D6",
+      "title": "assistant.model is an exact model name or not displayed",
+      "verdict": "PASS",
+      "message": "assistant.model: not displayed"
+    },
+    {
+      "id": "D7",
+      "title": "app: name, language, low-code platform, starting version",
+      "verdict": "PASS",
+      "message": "E commerce-shop (python, and excel), starting from new"
+    },
+    {
+      "id": "D8",
+      "title": "checker numbers add up",
+      "verdict": "PASS",
+      "message": "pass + fail + error = 22"
+    },
+    {
+      "id": "D9",
+      "title": "checker numbers match a run made now",
+      "verdict": "PASS",
+      "message": "declared 14/8/0, a run now gives 14/8/0"
+    },
+    {
+      "id": "D10",
+      "title": "checker.commit",
+      "verdict": "PASS",
+      "message": "checker.commit: 506a429"
+    },
+    {
+      "id": "D11",
+      "title": "known_fails lists exactly what still fails",
+      "verdict": "PASS",
+      "message": "known_fails matches the checker: ['L3', 'L9', 'L10', 'L11', 'L13', 'L14', 'L15', 'L16']"
+    },
+    {
+      "id": "D12",
+      "title": "counts and decisions match report.md",
+      "verdict": "FAIL",
+      "message": "decision.selected must be one of: code-based | low-code; decision.release must be one of: ready | ready-with-conditions | not-ready"
+    },
+    {
+      "id": "D13",
+      "title": "review_findings: three, each naming what it is about",
+      "verdict": "PASS",
+      "message": "4 review findings"
+    },
+    {
+      "id": "D14",
+      "title": "honesty block answered",
+      "verdict": "PASS",
+      "message": "honesty block answered"
+    }
+  ],
+  "declared": {
+    "student_id": "24B031689",
+    "github": "Jonny440",
+    "group": "2208",
+    "tool": "Codex",
+    "model": "not displayed",
+    "project": null,
+    "commit": "506a429",
+    "checker": {
+      "pass": 14,
+      "fail": 8,
+      "error": 0
+    },
+    "known_fails": [
+      "L3",
+      "L9",
+      "L10",
+      "L11",
+      "L13",
+      "L14",
+      "L15",
+      "L16"
+    ],
+    "counts": {
+      "test_cases": "12",
+      "code_pass": "12",
+      "lowcode_pass": "12",
+      "findings": "0",
+      "findings_confirmed": "0",
+      "fixes": "2",
+      "exchanges": "2"
+    },
+    "findings": [
+      "finding 1: code/output.py required attribute prevented T6 contract feedback; fixed in f2affd8; student label pending",
+      "finding 2: code/app.py accepted partial requests and blocked reads; fixed in fcae7d0; student label pending",
+      "finding 3: tests/run_feature_tests.py omitted HTTP coverage; tests/test_app.py now checks T1-T12 through HTTP",
+      "finding 5: code/logic.py rejects negative initial stock; candidate contradicted by actual runtime probe"
+    ]
+  }
+}
