@@ -1,0 +1,7 @@
+test_blank_input_reaches_contract_feedback (test_app.HttpTests.test_blank_input_reaches_contract_feedback) ... ok
+test_common_cases_through_http (test_app.HttpTests.test_common_cases_through_http) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.016s
+
+OK
