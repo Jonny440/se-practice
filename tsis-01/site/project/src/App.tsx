@@ -153,9 +153,9 @@ export default function App() {
         </div></div>
       </Section>
 
-      <footer className='border-t border-white/5 py-8 px-6 text-center text-sm text-slate-500'>
+      <footer className='border-t border-white/5 py-8 px-6 text-center text-sm text-slate-400'>
         <p>© {new Date().getFullYear()} {profile.name} · {t.footer}</p>
-        <p className='mx-auto mt-2 max-w-xl text-xs text-slate-600'>{t.privacy}</p>
+        <p className='mx-auto mt-2 max-w-xl text-xs text-slate-400'>{t.privacy}</p>
       </footer>
     </div>
   );

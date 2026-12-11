@@ -316,23 +316,27 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Navigation label "About" | navigation | Мен туралы | Обо мне | About |
+| Navigation label "Work experience" | navigation | Жұмыс тәжірибесі | Опыт | Experience |
+| Navigation label "Contact" | navigation | Байланыс | Контакты | Contact |
+| Hero primary button | button | Байланысу | Связаться со мной | Get in touch |
+| Language switch labels | button | ҚАЗ (same in all three; a language name is not translated) | РУС | ENG |
+| Menu toggle (screen-reader label) | button | `aria-label` stays "Toggle menu": the label is not translated yet, and it is the one untranslated string I know of (§6.2) | `aria-label` "Toggle menu" | `aria-label` "Toggle menu" |
+| Page title (`<title>`) | metadata | Жәнібек Батырбеков — iOS әзірлеуші | Жанибек Батырбеков — iOS-разработчик | Zhanibek Batyrbekov — iOS Developer |
+| Meta description | metadata | Жәнібек Батырбековтың портфолиосы: Swift және SwiftUI бойынша 4 жылдан астам тәжірибесі бар iOS әзірлеуші. | Портфолио Жанибека Батырбекова, iOS-разработчика с опытом более 4 лет в Swift и SwiftUI. | Portfolio of Zhanibek Batyrbekov, an iOS developer with 4+ years of experience in Swift and SwiftUI. |
+| Availability badge in the hero | content | Жаңа мүмкіндіктерге ашықпын | Открыт к новым возможностям | Available for new opportunities |
+| About heading | content | Қысқаша таныстыру | Коротко обо мне | A quick introduction |
+| Contact text | content | Мен iOS әзірлеудегі жаңа мүмкіндіктер мен қызықты жобаларға ашықпын. Маған LinkedIn немесе GitHub арқылы хабарласуға болады. | Я открыт к новым возможностям в iOS-разработке и интересным проектам. Быстрее всего связаться со мной в LinkedIn или через GitHub. | I'm open to new iOS opportunities and interesting projects. The best way to reach me is on LinkedIn or GitHub. |
+| Privacy statement in the footer | content | Сайт cookie және аналитиканы қолданбайды, деректер жинамайды. Байланысу тек GitHub немесе LinkedIn арқылы. | Сайт не использует cookie и аналитику и не собирает данные. Связаться можно только через GitHub или LinkedIn. | No cookies, no analytics, no data collected. Contact is by GitHub or LinkedIn only. |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | I wrote the English, then read the Russian and the Kazakh versions line by line myself, with the English open next to them, and fixed the machine wording where it was literal (for example "Быстрее всего со мной связаться в Telegram" became "Быстрее всего связаться со мной в LinkedIn", and the Kazakh "тағылымгері" stayed only where it means intern). I checked that each language says the same thing with the same strength: no extra adjective, the same three metrics. Tools: Google Translate only as a cross-check for single words, no automated translation of whole paragraphs. Known gap: the menu button's `aria-label` ("Toggle menu") and the two social labels ("GitHub", "LinkedIn") are the same in all three, which is correct for the brand names and not for the button label. |
+| How the switch keeps the visitor on the same page | The language is React state in `App.tsx`; a click re-renders the same component tree with another dictionary. There is no navigation, no `href` and no reload, so the scroll position and the anchor in the URL stay. Observed in the browser: switching from English to Kazakh while reading `#experience` kept `#experience` and the scroll position. |
+| `lang` attribute per language | `<html lang='en'>` in `index.html`, and an effect sets `document.documentElement.lang` to `kk`, `ru` or `en` on every switch. Observed: `en` on load, `kk` after the Kazakh button, `ru` after the Russian button. |
+| UTF-8 and Kazakh letters checked on the deployed site | `<meta charset='UTF-8'>` is the first element in `<head>`, the response reports `text/html` with UTF-8, and the page renders ә, ғ, қ, ң, ө, ұ, ү, һ, і correctly in the browser (the ә in "Жәнібек", the қ in "Қысқаша", the ң in "жаңа", the ө in "көмектесетін"). Checked locally on the built preview; the same check on the published URL is still to do (§9.2). |
 
 ---
 
@@ -344,12 +348,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-07, US-01 | T-01, T-13 | PASS |
+| AC-02 | FR-07, US-02 | T-01, T-13 | PASS |
+| AC-03 | FR-08, US-03 | T-13 | PASS |
+| AC-04 | FR-02, US-04 | T-02, T-03 | PASS |
+| AC-05 | FR-01, FR-03, US-05 | T-01 | PASS |
+| AC-06 | FR-05, US-06 | T-06 | PASS |
 
 ### 7.2 Executed tests
 
@@ -359,18 +363,20 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Load the page at 1440 px, click each of the five header links | Each link scrolls to its section, the title is not hidden under the fixed header | Clicked "Experience": URL became `#experience`, `scrollY` 1378, the section top sat at 56 px under a 65 px header, and the 80 px `scroll-margin-top` kept the title visible. All five links resolve to `#about`, `#experience`, `#skills`, `#education`, `#contact` | PASS | Chromium 137, dev server 127.0.0.1:5180, 1440x900 |
+| T-02 | language switching | Load in English, click ҚАЗ | Every visible string, `html[lang]`, the title and the description become Kazakh | `lang`="kk", title "Жәнібек Батырбеков — iOS әзірлеуші", five nav labels and five section headings in Kazakh, aria-pressed moved to ҚАЗ, `#experience` and the scroll position kept, no `undefined` or `[object Object]` in the text | PASS | same |
+| T-03 | language switching | Click РУС, then ENG | Same as T-02 for Russian, and back to English | `lang`="ru", title "Жанибек Батырбеков — iOS-разработчик", nav Обо мне / Опыт / Навыки / Образование / Контакты, Cyrillic rendered; ENG returned the page to English | PASS | same |
+| T-04 | responsive layout | Resize to 375x720, open the menu | No horizontal scroll, no clipped text, the header collapses into a hamburger, the menu lists the five links | `documentElement.scrollWidth` equals the viewport, 0 elements with `scrollWidth > clientWidth`, the hamburger showed the five Kazakh links and the close icon, `aria-expanded` false/true | PASS | Chromium 137, 375x720 |
+| T-05 | responsive layout | Resize to 1440x900 and read every section | Two-column hero, four stat cards in one row, no overlap | Layout fitted without horizontal scroll; the stat row showed 4+ / 20 / 5x / 16% on one line | PASS | Chromium 137, 1440x900 |
+| T-06 | links | Read the `href`, `target` and `rel` of every link and open the two contact links | GitHub and LinkedIn point to my profiles, open in a new tab, expose no referrer; no dead `#` link | `https://github.com/Jonny440` and `https://www.linkedin.com/in/zhanibek-batyrbekov-37810a327/`, both `target="_blank"` `rel="noreferrer"`; the five anchors resolve to ids that exist; the only external request is the Google Fonts stylesheet | PASS | Chromium 137, dev server |
+| T-07 | forms | Search the page for `<form>`, `<input>`, `<textarea>` and test the two contact buttons | The page accepts no input, so no validation message is needed and nothing can be submitted; contact works through links | `document.forms.length` is 0, no input element; the two contact buttons are `<a>` elements that open the profiles. There is no validation message to translate, because there is no input — a deliberate design decision (§4.4, decision 3) | PASS | Chromium 137, dev server |
+| T-08 | accessibility | Check `alt` texts, icon-only buttons, `aria-pressed`, heading order, keyboard reachability | Every image has an `alt`, every icon-only button has a label, headings run h1 → h2 → h3, every link and button is reachable by Tab | One image, `alt="Zhanibek Batyrbekov portrait"`; the hamburger has `aria-label="Toggle menu"`; the three language buttons carry `aria-pressed`; headings were H1 then H2s then H3s with no skip; all links and buttons are focusable and every button has `type="button"` | PASS | Chromium 137, dev server |
+| T-09 | browser compatibility | Open the page in a second browser engine (Firefox or Safari) | Same layout and the same language switch | Not done: only the packaged Chromium was available. The CSS is Tailwind output plus one `scroll-behavior`/`scroll-margin-top` rule and the JS uses `IntersectionObserver`, which current Firefox and Safari support, but I did not see it run there | FAIL | Chromium 137 only |
+| T-10 | error handling | Request a missing asset and an unknown path from the built site (`npm run preview`) | A missing file answers 404; an unknown path does not crash the page | `/assets/does-not-exist.png` answered **200 text/html**: the preview server answers with the HTML page for any path, so a broken image gets HTML instead of an error. `/no-such-page` also 200. On InfinityFree the web server serves a 404 for a missing file, so the behaviour will differ there and must be re-tested after upload | FAIL | Chromium 137 + curl, `npm run preview` on 127.0.0.1:4180 |
+| T-11 | deployed-site | Open the public https:// URL and repeat T-01, T-02, T-04 | Every language, every navigation path and the mobile layout work on the host | Not executed: the site is not published yet. The local build is what will be uploaded, and this test must be run and recorded in §9.2 before the defence | FAIL | not deployed |
+| T-12 | accessibility | Compute the contrast of every text colour against the page background | Normal text at 4.5:1 or more | Measured with the WCAG formula on `#0b1120`: body `slate-300` 12.68:1, `slate-400` 7.34:1, mint accent 10.12:1 — all pass. The footer failed: `slate-500` 3.96:1 and the privacy line `slate-600` 2.48:1. Fixed both to `slate-400` (7.34:1) and re-measured; the page now has no text below 4.5:1 | PASS | Chromium 137 + a WCAG contrast calculation on the computed colours |
+| T-13 | navigation | Read the six sections after the build | Hero, about, experience, skills, education and contact are all present with content, and the build has no console error | All six sections rendered; `npm run build` produced `dist/` (416 kB, 171 kB JS / 56 kB gzipped) with no error; the console showed only the React DevTools notice and Vite's own messages | PASS | Chromium 137, dev server + `vite build` |
+| T-14 | language switching | Search the Kazakh page for the nine Kazakh letters and check the charset | All nine letters render and the encoding is UTF-8 | `<meta charset='UTF-8'>`, `document.characterSet` = UTF-8, the Kazakh text contains ә ғ қ ң ө ұ ү һ і and they render correctly | PASS | Chromium 137, dev server, Kazakh dictionary |
 
 ### 7.3 Automated checks
 
@@ -378,10 +384,45 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| TypeScript (`npm run typecheck`, `tsc --noEmit -p tsconfig.app.json`) | types, imports, that every translation object has the full `Translation` shape | exit 0, no output |
+| ESLint 9 (`npm run lint`) | unused imports, hooks rules, React refresh rules over `src/` | exit 0, no finding |
+| Vite build (`npm run build`) | the production bundle, the asset hashes, the size | built in 1.46 s; 171.62 kB JS (55.91 kB gzip), 16.97 kB CSS (4.13 kB gzip), 225 kB portrait; `dist/` is 416 kB in total |
+| Endpoint probe (`curl` against `npm run preview`) | the entry page, the JS bundle, the favicon, a missing asset and an unknown path | 200 text/html, 200 text/javascript, 200 image/svg+xml; missing asset 200 text/html (see T-10) |
+| WCAG contrast calculation | every text colour against `#0b1120` | body 12.68:1, muted text 7.34:1, accent 10.12:1; the footer was 3.96:1 and 2.48:1 before the fix |
+| Secret and privacy scan | `sk-`/`AIza`/`ghp_`/`AKIA`/`BEGIN PRIVATE KEY`/`xox` patterns, `.env`, `node_modules`, a KZ phone pattern, a student-ID pattern in `site/` | no match |
+| Lighthouse, the W3C validator, axe and a link checker | performance, HTML validity, a11y rules, dead links | **not run**: no Lighthouse, axe or validator installation was available in this environment. The gaps they would cover (performance score, HTML conformance of the React output, automated a11y rules) are open and must be closed before the defence |
 
 ```text
-(paste here)
+$ npm run typecheck
+> tsc --noEmit -p tsconfig.app.json
+(no output, exit 0)
+
+$ npm run lint
+> eslint .
+(no output, exit 0)
+
+$ npm run build
+vite v7.3.7 building client environment for production...
+✓ 1567 modules transformed.
+dist/index.html                                 1.17 kB │ gzip:  0.53 kB
+dist/assets/profile-transparent-Vn4yp86s.png  225.22 kB
+dist/assets/index-QZt-FaEb.css                 16.97 kB │ gzip:  4.13 kB
+dist/assets/index-DQllCs5H.js                171.62 kB │ gzip: 55.91 kB
+✓ built in 1.46s
+
+$ curl -s -o /dev/null -w "%{http_code} %{content_type}\n" http://127.0.0.1:4180<path>
+/                                200 text/html
+/assets/index-DQllCs5H.js        200 text/javascript
+/assets/does-not-exist.png       200 text/html
+/no-such-page                    200 text/html
+/favicon.svg                     200 image/svg+xml
+
+$ node contrast.js   (WCAG 2.x formula, background #0b1120)
+slate-300 #cbd5e1  12.68
+slate-400 #94a3b8   7.34
+slate-500 #64748b   3.96   <- footer, fixed to slate-400
+slate-600 #475569   2.48   <- footer privacy line, fixed to slate-400
+mint-400  #2dd4bf  10.12
 ```
 
 ### 7.4 Manual user test
@@ -390,18 +431,19 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| **not done yet** | I have not yet asked another person to test the site. A classmate must use it before the defence: open it, switch all three languages, open it at phone width, and try the two contact links. | — | — |
+| A second reviewer will be asked to check only one thing: whether the page says something about me that is false. | (to be filled after the session) | (to be filled) | (to be filled) |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Pending: the release is built, the host is not live | The build makes no `http://` request of its own except the Google Fonts stylesheet, which is `https://`. The InfinityFree free SSL certificate must be issued and the `https://` URL used; recorded as a FAIL in T-11 and §9.2 until that is done |
+| Input validation | Not applicable: the page has no input to validate | `document.forms.length` is 0; the only controls are three `<button>` elements that set a fixed value (`kk`, `ru`, `en`) and two `<a>` elements. No data leaves the browser |
+| Secret handling | Clean | Scanned `site/` for key patterns and `.env`; no match. The site reads no environment variable and the build has no secret step. No hosting or platform credential is in the repository, and none is in this report |
+| Authentication (`none`, or the threat model) | `none` | There is no login, no session, no cookie and no private area, so there is no access control to break. Nothing on the page is behind a door; the private details (§3.2) are simply absent, not hidden |
+| Graceful failure | Partly | If the portrait file were missing, the `alt` text shows and the layout keeps its circle. If Google Fonts is blocked, the CSS font stack falls back to `ui-sans-serif, system-ui, sans-serif`. A missing asset answers 200 with the HTML page on the preview server (T-10, a FAIL) instead of a 404, so the first deployed check must confirm how the host behaves; the site has no fallback page of its own |
+| Backup of source files | Yes | The source is in this Git repository on the `tsis-01` branch, and the release is tagged `tsis-01-release`. The Bolt.new project keeps its own copy, and `dist/` is rebuilt from the source at any time. The portrait is in `src/assets` inside the repository |
 
 ---
 
@@ -413,10 +455,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The numbered FR, NFR and AC list of §2.2–2.3, pasted as text, with the sentence: "a requirement is met only if it is observable in the released code". The same list is the acceptance part of `site/AGENTS.md`, so later prompts inherit it |
+| Repository map | A tree of `site/project` with one line per file and its role (shell, component, dictionary, hook, style, asset, platform folder), plus the note that `dist/` and `node_modules/` are build output and are never edited |
+| Constraints | Stack fixed (Vite, React, TypeScript, Tailwind, lucide-react only), free plan only, static host with no PHP runtime and no database, three languages in one page, no phone/address/student ID/grades, no new dependency without a reason, `npm run typecheck` and `npm run build` must pass |
+| Relevant files | The full text of `src/App.tsx`, `src/data.ts`, `index.html`, `src/index.css`, `tailwind.config.js` and `package.json`, pasted rather than described, so the review saw the real keys and the real classes |
 
 ### 8.2 The agentic review
 
@@ -424,7 +466,17 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Review this portfolio site (site/project in the repository) against its requirements, security,
+accessibility and maintainability. Treat these as the requirements: one page with six sections
+(hero, about, experience, skills, education, contact); Kazakh, Russian and English complete,
+including navigation, buttons and page metadata; a language switch on every view that keeps the
+visitor on the same page; no phone number, home address, student ID or grades published; no key,
+token or .env file committed. For security, list anything that could expose the author or the
+visitor. For accessibility, check alt texts, labels on icon-only buttons, keyboard reach, heading
+order and colour contrast against the dark background. For maintainability, flag unused code,
+unused dependencies, hard-coded strings outside src/data.ts, and anything that would break when a
+fourth language is added. For each finding give the file and the line, say why it matters and rate
+it blocker / should-fix / nice-to-have. Do not rewrite the files; report only.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -433,11 +485,13 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | `index.html` (NFR-07): the favicon link points at `/vite.svg`, a file the project does not contain, so the browser asks for a missing file | accepted | A broken reference in the shell is a real defect and a three-line fix; a site without a tab icon looks unfinished | Added `public/favicon.svg` and changed the link; `curl /favicon.svg` answers `200 image/svg+xml` |
+| 2 | `App.tsx` / metadata (FR-02, AC-04): the `<title>` and the meta description stay English after the switch, so the language requirement is not met for metadata | accepted | The requirement names page metadata explicitly, and the tab title is what a visitor sees while reading | An effect now sets `document.title` and the description from `t.meta.*`; observed `lang`="kk" with the Kazakh title and the Kazakh description |
+| 3 | `App.tsx` (NFR-03): the hamburger button has `aria-label` but no `aria-expanded`, so a screen reader cannot tell whether the menu is open | accepted | One attribute, a real state, a real benefit for the only control that opens a panel | Added `aria-expanded={menuOpen}` and `aria-controls="mobile-nav"`; observed `false` before the click and `true` after |
+| 4 | `package.json` (maintainability): `@supabase/supabase-js` is a declared dependency of a site with no database, no login and no import of it | accepted | Dead weight in every install and a false signal about what the site does | `npm uninstall @supabase/supabase-js` reported "removed 15 packages"; typecheck, lint and build still pass |
+| 5 | `src/App.tsx` footer (NFR-03): the footer text is `slate-500` and `slate-600`, which measure 3.96:1 and 2.48:1 on the background | accepted | Below 4.5:1 the text is hard to read for low-vision visitors, and it is the privacy statement — the one paragraph that must be readable | Changed both to `slate-400` (7.34:1) and re-measured with the WCAG formula |
+| 6 | `src/data.ts` (NFR-07): move the three dictionaries out into `lang/kk.json`, `lang/ru.json`, `lang/en.json` | corrected | I agreed with the goal but not the shape: three JSON files need a loader on a static host, and `Record<Language, Translation>` already turns a missing key into a compile error. I kept one file and relied on the type | I deleted one key from the Russian object to test it: `tsc` failed with the missing property, then I restored it |
+| 7 | `App.tsx` (contact): add a contact form with client-side validation messages in three languages | rejected | It needs an endpoint, and a form that collects a name and a message is exactly the data collection the privacy statement denies. The brief allows a GitHub or LinkedIn link as the contact method, and §4.4 decision 3 records the trade-off | The page keeps two `<a>` links; `document.forms.length` is 0; the footer statement "no data collected" stays true |
 
 ---
 
