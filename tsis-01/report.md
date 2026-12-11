@@ -13,12 +13,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | free Bolt.new |
-| Assistant (tool) | Bolt.new |
+| Vibe-coding platform and plan (`free` and its name) | free Bolt.new (free tokens only, no subscription) |
+| Assistant (tool) | Bolt.new; the agentic review used Codex (see AI_USAGE.md) |
 | Exact model (with its version, or `not displayed`) | not displayed |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML/CSS/JS |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Vite 7 + React 18 + TypeScript, Tailwind CSS 3, lucide-react icons; the build is static HTML/CSS/JS |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
-| Hosting (InfinityFree, the subdomain) | InfinityFree |
+| Hosting (InfinityFree, the subdomain) | free InfinityFree subdomain over HTTPS, `dist/` uploaded to `htdocs/`; not published at the time of this commit (§9.1 gets the address when it is live) |
 
 ---
 
@@ -61,6 +61,7 @@ privacy, security, performance, maintainability: all seven covered between them.
 | NFR-04 | Privacy | The website shall not collect visitors' personal data or publicly display sensitive personal information, such as home addresses or identification numbers. |
 | NFR-05 | Security | The website shall use HTTPS and contain no passwords, API keys or other confidential credentials in its source code. |
 | NFR-06 | Performance | The website shall achieve a Largest Contentful Paint (LCP) of 2.5 seconds or less under defined Lighthouse test conditions. |
+| NFR-07 | Maintainability | Every visible string shall exist in one place for all three languages (`src/data.ts`), no text shall be hard-coded in a component, and `npm run typecheck` and `npm run build` shall pass with no error. |
 
 ### 2.3 User stories and acceptance criteria
 
@@ -92,18 +93,18 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Create the landing page structure and biography section | US-01, FR-01 | must | 1 | Planned |
-| Implement education and professional experience section | US-02, FR-02 | must | 1 | Planned |
-| Implement skills section | US-03, FR-03 | must | 1 | Planned |
-| Implement topbar navigation and smooth scrolling | US-05, FR-04, FR-06 | must | 1 | Planned |
-| Implement contact section | US-06, FR-08 | must | 1 | Planned |
-| Ensure privacy and security | NFR-04, NFR-05 | must | 1 | Planned |
-| Organize and document source code | NFR-07 | should | 1 | Planned |
-| Implement multilingual functionality | US-04, FR-05 | must | 2 | Planned |
-| Implement responsive design | NFR-01 | must | 2 | Planned |
-| Improve usability and accessibility | NFR-02, NFR-03 | must | 2 | Planned |
-| Add scroll animations | FR-07 | should | 2 | Planned |
-| Optimize website performance | NFR-06 | should | 2 | Planned |
+| Create the landing page structure and biography section | US-01, FR-01 | must | 1 | Done |
+| Implement education and professional experience section | US-02, FR-07 | must | 1 | Done |
+| Implement skills section | US-03, FR-08 | must | 1 | Done |
+| Implement topbar navigation and smooth scrolling | US-05, FR-01, FR-03 | must | 1 | Done |
+| Implement contact section | US-06, FR-05 | must | 1 | Done |
+| Ensure privacy and security | NFR-04, NFR-05 | must | 1 | Done |
+| Organize and document source code | NFR-07 | should | 1 | Done |
+| Implement multilingual functionality | US-04, FR-02 | must | 2 | Done |
+| Implement responsive design | NFR-01, FR-06 | must | 2 | Done |
+| Improve usability and accessibility | NFR-02, NFR-03 | must | 2 | Done |
+| Add scroll animations | FR-04 | should | 2 | Done |
+| Optimize website performance | NFR-06 | could | 2 | Partly: measured on the built bundle, not with Lighthouse |
 
 ### 2.5 Checkpoints
 
@@ -129,11 +130,17 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Hero block: name, title, availability badge, tagline, two buttons | yes | yes | yes | I wrote the facts; I edited the three texts myself | my own text |
+| About section: two paragraphs and three facts | yes | yes | yes | my own words, edited by me after the AI draft | my own text |
+| Work experience: Owlpeer and RBK Bank, roles, periods, four and three bullets | yes | yes | yes | my CV; the AI reworded it, I checked every claim | my own text about my own jobs |
+| Skills: 19 iOS skills, 9 tools, English level | yes | yes | yes | my own list | my own text; product names are trademarks of their owners |
+| Education: KBTU, Information Systems | yes | yes | yes | my own record | my own text |
+| Contact section: GitHub and LinkedIn buttons | yes | yes | yes | my own profiles | my own links; the platforms own their names |
+| Portrait photograph in the hero | n/a | n/a | n/a | I own it; it shows only me | my own photo, background removed by me; no other person in it |
+| Icons (mail, github, linkedin, briefcase, graduation cap, code, menu, close, chevrons) | n/a | n/a | n/a | lucide icons, bundled by `lucide-react` | ISC licence |
+| Font Inter (Google Fonts stylesheet and the `.woff2` files) | n/a | n/a | n/a | Rasmus Andersson / Google Fonts, served from `fonts.googleapis.com` | SIL Open Font License 1.1 |
+| Favicon `public/favicon.svg` | n/a | n/a | n/a | I made it (the letters ZB on the site palette) | my own work |
+| Certificates, transcripts, ID cards, grades, other people's photos | no | no | no | — | not published, no permission needed because they are absent |
 
 ### 3.2 Personal details
 
@@ -141,25 +148,42 @@ language version exists (`n/a` for an image without text).
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Phone number | omitted | I do not want phone calls from strangers. It is a private identifier that cannot be withdrawn once published. |
+| Home address | omitted | Only the city (Almaty) is needed to place me geographically; the street adds risk and no value. |
+| Student ID | omitted | Never published, not in the page and not in the subdomain. It is an identifier other people can use. |
+| Grades and the GPA | omitted | The brief forbids publishing grades. The first version showed "3.32" in the education card; I removed that block during the clean-up (§5.2). |
+| Documents (certificates, transcript, ID card) | omitted | Private files. The site links to no file and no scan. |
+| Full name | public | My name is already on GitHub, LinkedIn and the university lists, and a portfolio needs an author. |
+| City (Almaty, Kazakhstan) | public | Recruiters need to know whether I can work on site. The city alone locates nobody. |
+| E-mail address | omitted | The contact path is GitHub and LinkedIn, so no mailbox is exposed to scrapers. |
+| Employer names, dates and results (Owlpeer, RBK Bank, 5x, 16%, 40%) | public | They are my own work record and the numbers are the reason the page exists. I checked each one against my notes. |
+| LinkedIn and GitHub profiles | public | These are the contact method, and both are already public. |
+| Portrait photograph | public | It shows only me, I own it, and it is a professional photo I am willing to publish. |
 
 ### 3.3 Privacy and ethical risks
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | | |
-| Copyright | | |
-| False claims | | |
-| Bias in generated text | | |
-| Account security | | |
+| Oversharing | A visitor, a classmate or a scraper could collect my phone number, my address, my student ID or my grades and use them outside the site's purpose. | Phone, address, student ID, e-mail and grades are not on the site. The city is the only location. I checked the released `site/` with a search for a phone pattern and a student-ID pattern: no match. The GPA block that the first version showed was removed. |
+| Copyright | The template, the icon set, the font or the photograph could belong to someone else and be used without a licence, or the AI could reproduce text from another portfolio. | The reused parts are named with their licences in §4.5 and in `site/README.md`. The portrait is my own photo. The texts are written for this site and checked for sentences that read like copied marketing copy. I publish no certificate or screenshot that belongs to another person. |
+| False claims | An AI-written sentence could claim an award, a role, a metric or a skill I do not have, and a recruiter would act on it. | Every bullet was checked against my own record: two jobs, the periods, the metrics (5x chart rendering, 40% fewer sync errors, 16% longer sessions). I removed nothing that was true and added nothing. The skills list is only what I have used at work or in study. |
+| Bias in generated text | The generated English reads like a generic senior developer, and the Russian and Kazakh versions could drift into a masculine or formal voice that misrepresents me, or the AI could translate a claim into a stronger one. | I read all three versions myself (§6.2). I fixed the Kazakh and Russian wording where the machine translation was literal, and I kept the same claim strength in all three: no "expert", no "leading", no number that is not in the English text. |
+| Account security | If the hosting, the GitHub account or the Bolt.new account were taken over, an attacker could replace the page or publish something in my name. | The site has no login, no form and no database, so there is no credential on the site to steal. No key, token or `.env` file is committed. The InfinityFree, GitHub and Bolt.new accounts use their own strong passwords with two-factor authentication, and I keep the source in this repository so a defaced site can be restored. |
 
 ### 3.4 Contact method
 
 <!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
+
+The contact method is two links: my GitHub profile and my LinkedIn profile, in the contact section and
+in the hero. A visitor who wants to reach me sends a message on one of those platforms, where the
+conversation stays inside that platform's own privacy and blocking controls.
+
+This exposes nothing that is not already public. There is no `mailto:` link, so no mailbox address
+is printed for scrapers; there is no phone number and no address; there is no form, so the site
+collects nothing and needs no privacy consent banner. The visitor's browser sends no data to me when
+the page loads, and both links open in a new tab with `rel="noreferrer"`, so the site does not learn
+where the visitor came from. The privacy statement on the page says exactly this: no cookies, no
+analytics, no data collected.
 
 ---
 
