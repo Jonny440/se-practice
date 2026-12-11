@@ -113,11 +113,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP1 Requirements | 2026-12-11 | 62da450 | None | The baseline, 8 FR, 7 NFR, 6 stories with Given/When/Then criteria, the backlog in two iterations, and the content inventory, the public/private/omitted classification and the five risks. Added NFR-07 for maintainability, which was missing, and corrected the FR numbers the backlog referred to |
+| CP2 Design | 2026-12-11 | 1bbed96 | None | The sitemap as text, `design/wireframe-desktop.svg` and `design/wireframe-mobile.svg`, `design/use-case.puml` and `design/components.puml`, the architecture table, three design decisions with their costs, and the licence table |
+| CP3 Prototype | 2026-12-11 | 1272bda | Asked about the host and the plan: keep the free plan, upload the built `dist/`, no paid service | `site/` with the delivered source (`0fbc020`, first output), the clean-up of §5.2, `site/README.md`, `site/AGENTS.md`, and the first prompt with its hash. The first usable page was the delivered one; this checkpoint added the portrait, the six sections and the language switch as working code |
+| CP4 Quality | 2026-12-11 | 289e457 | None | §6 (the element table and the translation review), the complete traceability, 14 executed tests with three known FAILs (T-09, T-10, T-11), the automated output, the security table, and 5 accepted + 1 corrected + 1 rejected review decisions. The review's fixes: the per-language title and description, the favicon, `aria-expanded`, the footer contrast, and the removed dependency |
+| CP5 Launch | 2026-12-11 | (this commit; the tag `tsis-01-release` points at it) | None | §9 with the launch record and the deployed checks, §9.3 with the checks kept as FAIL, the reflection note in §10, and `submission.yml`. The upload, the certificate, the evidence screenshots and the public URL are the only parts left, and §9.3 names each of them |
 
 ---
 
@@ -501,12 +501,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | **Not published yet.** Fill the https:// address here after the upload, and the same address in `submission.yml`. Until then this row is the one blocking check L14 |
+| Final commit | The commit tagged `tsis-01-release` (see §2.5, CP5) |
+| Release tag | `tsis-01-release` |
+| Launch date | not launched yet; the target is 2026-12-11 |
+| Hosting limitations | InfinityFree serves static files only, so the site must be uploaded as the built `dist/` (index.html plus assets/), and the build uses absolute `/assets/...` paths, so it must go to the domain root, not a subfolder. There is no PHP and no database, which this site does not need. The free SSL certificate can take a while to issue. The free plan may show its own interstitial on the first visit |
+| Known limitations | One page, not one page per language, so the URL does not carry the language and a reload returns to English. The content is rendered by JavaScript, so a visitor without JavaScript sees an empty page, and a crawler indexes only the English text in the source. No contact form (by design, §4.4). No automated Lighthouse, axe or validator run yet (§7.3) |
 
 ### 9.2 Checks on the deployed site
 
@@ -514,11 +514,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | FAIL | Not executed: the site is not published. On the local build, English, Kazakh and Russian all switch correctly (T-02, T-03) | `lang`, the title, the description and all visible text change; the same check must be repeated on the public URL |
+| Every navigation path | FAIL | Not executed on a host. Locally all five anchors scroll to their section (T-01) | repeat after the upload |
+| Every asset (images, fonts, styles) | FAIL | Not executed on a host. Locally the portrait, the CSS, the JS and the favicon answer 200 | the upload must include `assets/`, because the JS and CSS filenames are hashed |
+| Every form | FAIL | Nothing to execute: the page has no form. Locally `document.forms.length` is 0 and the two contact links work | n/a by design |
+| Mobile layout | FAIL | Not executed on a host. Locally at 375x720 the layout has no horizontal scroll and the menu opens | repeat on a real phone |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -526,7 +526,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1, E2 | `evidence/` needs launch screenshots of the DEPLOYED site (desktop, mobile, one per language). The site is not published, so a screenshot would show a local build, not the public URL. To fix: publish, then take the five screenshots at the public HTTPS address |
+| L14 | §9.1 has no public URL yet, because the site is not published. To fix: upload `dist/`, issue the certificate, fill the URL and the launch date |
+| L15 | §10 is empty on purpose: the reflection is 400–600 words in my own words and must not be written by the assistant. To fix: write it after the launch, after §9 |
+| A1 | `ai-evidence.md` still holds its six empty blocks. The exchanges belong to the platform sessions and must be pasted there with the exact prompts and the complete responses |
+| L8 | §6.1 cannot list a `validation` element: the page has no form and no input, so there is no validation message to translate (a deliberate decision, §4.4 decision 3). The other four kinds are listed |
+| L11 | §7.4 has no real manual test yet; it needs one other person, and that has not happened |
 
 ---
 
