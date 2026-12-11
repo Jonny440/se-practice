@@ -192,29 +192,40 @@ analytics, no data collected.
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+index.html (the one page, six anchors, all three languages in one document)
+├── #top        hero: name, title, availability, tagline, two buttons, portrait
+├── #about      about: kicker, title, two paragraphs, three facts
+├── #experience work experience: two job cards on a timeline
+├── #skills     skills: iOS group (19 chips), tools group (9 chips)
+├── #education  education: KBTU, Information Systems
+└── #contact    contact: text, GitHub button, LinkedIn button
+
+header (fixed): logo #top, five nav links, language switch (KAZ | RUS | ENG), hamburger under 1024 px
+footer: copyright line and the privacy statement
+
+Language: one page, not /kk /ru /en. The dictionary switches in place, so every anchor stays valid.
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `design/wireframe-desktop.svg` |
+| Mobile | `design/wireframe-mobile.svg` |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case or sequence | `design/use-case.puml` — three actors, seven use cases, the language switch drawn as an extension of reading |
+| Structure | component or class | `design/components.puml` — the Vite shell, the React components, `data.ts` as the dictionary store, and the static assets |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One Vite entry (`index.html`) mounts `main.tsx`, which renders `App.tsx`. `App.tsx` holds the fixed header, the language switch and six `<section>` elements, with two local presentational components (`Section`, `JobCard`) and two hooks (`useReveal`, `useScrolled`). No router: the page is one document with six anchors. |
+| Navigation | Five `<a href="#id">` links in the header and the same five in the mobile panel, plus the logo back to `#top`. Smooth scrolling comes from `scroll-behavior: smooth` in `src/index.css`, and `scroll-margin-top: 5rem` keeps a section title clear of the 64 px fixed header. The mobile panel is a `<button>` that toggles the menu and closes on a link click. |
+| Language switching | `src/data.ts` exports `translations` as `Record<'kk' | 'ru' | 'en', Translation>`; `App.tsx` keeps the active key in `useState('en')` and reads `const t = translations[language]`. An effect sets `document.documentElement.lang`, `document.title` and the `meta[name=description]` content, so the flag, the tab title and the description follow the switch. Only texts re-render; the URL and the scroll position do not change, so the visitor stays on the same section. |
+| Storage | No database and no `localStorage`: the texts live in the bundle as a TypeScript object, the portrait is a file in `src/assets`, the icons are bundled by `lucide-react`, and the chosen language is React state that resets on reload. The build writes static files that InfinityFree serves; nothing is stored on the server. |
 
 ### 4.4 Design decisions
 
@@ -222,8 +233,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | One page with anchors and one dictionary per language, switched in place by React state | Three separate page trees (`/kk/index.html`, `/ru/`, `/en/`) or a `?lang=` query | Sharing a link to a section is simple and there is one copy of every layout, so a layout fix lands once. The cost: the URL does not say which language is open, a crawler indexes only the English text, and a reload returns to English; separate pages would be better for search engines and for sharing a Russian link. |
+| 2 | Build with Vite and Tailwind, upload only the static `dist/` to InfinityFree | Hand-written HTML/CSS with no build step, or PHP templates with the texts in arrays | The React source is maintainable and the texts stay apart from the markup, and the bundle is 171 kB of JS (55 kB gzipped) with a hashed filename for caching. The cost: the host serves only the build, so a change needs a local `npm run build` and a re-upload, and a visitor without JavaScript sees an empty `#root`; plain HTML would work without JS but would duplicate the header and the six sections. |
+| 3 | Contact through GitHub and LinkedIn links only | A contact form with client-side validation, or a published e-mail address | No server, so no spam endpoint and no personal data collected, and no form to secure. The cost: a visitor without a GitHub or LinkedIn account cannot reach me from the page, and the brief's "validation messages" do not exist here, because nothing on the page accepts input. |
 
 ### 4.5 Reused components
 
@@ -232,7 +244,15 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| Vite 7 (`vite`, `@vitejs/plugin-react`) | build and dev server, `vite.config.ts` | MIT |
+| React 18 and React DOM | the whole UI, `src/main.tsx`, `src/App.tsx` | MIT |
+| TypeScript 5 | the source language and `tsc --noEmit` | Apache-2.0 |
+| Tailwind CSS 3 (+ PostCSS, Autoprefixer) | every layout and colour class; `tailwind.config.js` defines the `night` and `mint` palettes | MIT |
+| lucide-react 0.446 | the nine icons in the header, sections and buttons | ISC |
+| Inter | the type face, loaded from `fonts.googleapis.com` | SIL Open Font License 1.1 |
+| Bolt.new starter template (`bolt-vite-react-ts`) | the initial file layout and the `.bolt/` folder | the platform's template terms; the resulting source is mine |
+| Portrait photograph and `public/favicon.svg` | hero and browser tab | my own work, no third-party rights |
+| No CSS template, no theme, no icon package beyond lucide, no analytics script | — | — |
 
 ---
 
