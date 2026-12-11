@@ -1,0 +1,48 @@
+schema: 1
+week: "13"
+
+student:
+  name: Zhanibek Batyrbekov
+  student_id: 24B031689
+  github: Jonny440
+
+assistant:
+  tool: DeepSeek web chat
+  model: DeepSeek V4.1 Flash
+
+project:
+  starting_point: week-11
+  baseline_commit: 63c6372
+  language: ts
+
+workflow:
+  issues: [4, 5]
+  pull_request: 1
+  reviewer: burabayMarathon
+  reviewed_pr: https://github.com/burabayMarathon/se-practice/pull/1
+  decision: no-merge
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 3
+
+checker:
+  pass: 21
+  fail: 0
+  error: 0
+  commit: 400951c
+  known_fails: []
+
+review_findings:
+  - "C3: the new message names the 120-minute limit and the entered 121 minutes."
+  - "Issue #4: only the validation message changed; booking decisions stayed the same."
+  - "Issue #5: the regression test pins both the too_long code and the limit."
+
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
