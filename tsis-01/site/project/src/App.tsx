@@ -59,7 +59,9 @@ export default function App() {
   useEffect(() => {
     document.documentElement.style.scrollBehavior = 'smooth';
     document.documentElement.lang = language;
-  }, [language]);
+    document.title = t.meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
+  }, [language, t]);
 
   const changeLanguage = (nextLanguage: Language) => {
     setLanguage(nextLanguage);
@@ -78,10 +80,10 @@ export default function App() {
             <div className='flex items-center rounded-full border border-white/10 bg-night-900/60 p-1' aria-label='Language selector'>
               {languages.map((item) => <button key={item.key} type='button' onClick={() => changeLanguage(item.key)} className={`rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider transition-colors ${language === item.key ? 'bg-mint-400 text-night-950' : 'text-slate-400 hover:text-white'}`} aria-pressed={language === item.key}>{item.label}</button>)}
             </div>
-            <button className='lg:hidden text-slate-300 hover:text-white' onClick={() => setMenuOpen((open) => !open)} aria-label='Toggle menu'>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+            <button className='lg:hidden text-slate-300 hover:text-white' onClick={() => setMenuOpen((open) => !open)} aria-label='Toggle menu' aria-expanded={menuOpen} aria-controls='mobile-nav'>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
           </div>
         </div>
-        {menuOpen && <nav className='lg:hidden bg-night-950/95 backdrop-blur border-b border-white/5 px-6 py-4 flex flex-col gap-4'>{navKeys.map((link) => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className='text-slate-300 hover:text-white transition-colors'>{t.nav[link.key]}</a>)}</nav>}
+        {menuOpen && <nav id='mobile-nav' className='lg:hidden bg-night-950/95 backdrop-blur border-b border-white/5 px-6 py-4 flex flex-col gap-4'>{navKeys.map((link) => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className='text-slate-300 hover:text-white transition-colors'>{t.nav[link.key]}</a>)}</nav>}
       </header>
 
       <section id='top' className='relative overflow-hidden'>
@@ -141,7 +143,6 @@ export default function App() {
       <Section id='education' icon={<GraduationCap size={18} />} subtitle={t.education.kicker} title={t.education.title}>
         <div className='rounded-2xl bg-night-900/70 border border-white/5 p-8 flex flex-wrap items-center justify-between gap-6 hover:border-mint-400/30 transition-colors duration-300'>
           <div className='flex items-start gap-5'><div className='rounded-xl bg-mint-400/10 border border-mint-400/20 p-4 text-mint-400'><GraduationCap size={28} /></div><div><h3 className='text-xl font-semibold text-white'>{t.education.school}</h3><p className='text-slate-400 mt-1'>{t.education.degree}</p></div></div>
-          <div className='text-right'><div className='text-3xl font-extrabold text-mint-400'>3.32</div><div className='text-xs text-slate-400 uppercase tracking-wider mt-1'>{t.education.gpa}</div></div>
         </div>
       </Section>
 
@@ -152,7 +153,10 @@ export default function App() {
         </div></div>
       </Section>
 
-      <footer className='border-t border-white/5 py-8 text-center text-sm text-slate-500'>© {new Date().getFullYear()} {profile.name} · {t.footer}</footer>
+      <footer className='border-t border-white/5 py-8 px-6 text-center text-sm text-slate-500'>
+        <p>© {new Date().getFullYear()} {profile.name} · {t.footer}</p>
+        <p className='mx-auto mt-2 max-w-xl text-xs text-slate-600'>{t.privacy}</p>
+      </footer>
     </div>
   );
 }

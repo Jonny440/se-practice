@@ -17,15 +17,17 @@ export type Job = {
 };
 
 export type Translation = {
+  meta: { title: string; description: string };
   nav: { about: string; experience: string; skills: string; education: string; contact: string };
   hero: { availability: string; title: string; tagline: string; contact: string; github: string };
   highlights: string[];
   about: { kicker: string; title: string; paragraphs: string[]; facts: string[] };
   experience: { kicker: string; title: string; jobs: Job[] };
   skills: { kicker: string; title: string; groups: { label: string; skills: string[] }[] };
-  education: { kicker: string; title: string; school: string; degree: string; gpa: string };
+  education: { kicker: string; title: string; school: string; degree: string };
   contact: { kicker: string; title: string; text: string; linkedin: string };
   footer: string;
+  privacy: string;
 };
 
 const iosSkills = ['Swift', 'Objective-C', 'SwiftUI', 'UIKit', 'Combine', 'RxSwift', 'Realm', 'CoreData', 'Alamofire', 'Moya', 'Async/Await', 'GCD', 'Structured Concurrency', 'MVVM', 'XCTest', 'AVFoundation', 'CoreGraphics', 'CoreML', 'Vision'];
@@ -38,17 +40,20 @@ const englishJobs: Job[] = [
 
 export const translations: Record<Language, Translation> = {
   en: {
+    meta: { title: 'Zhanibek Batyrbekov — iOS Developer', description: 'Portfolio of Zhanibek Batyrbekov, an iOS developer with 4+ years of experience in Swift and SwiftUI.' },
     nav: { about: 'About', experience: 'Experience', skills: 'Skills', education: 'Education', contact: 'Contact' },
     hero: { availability: 'Available for new opportunities', title: 'iOS Developer', tagline: 'iOS developer with 4+ years of experience, working in teams ranging from 3 to 20 members, both remotely and on-site. Thorough understanding of the iOS app development process — from design to launch and ongoing support — with high test coverage, detailed documentation and CI/CD.', contact: 'Get in touch', github: 'GitHub' },
     highlights: ['Years of iOS experience', 'Max team size worked with', 'Faster chart rendering', 'Session duration growth'],
     about: { kicker: 'About Me', title: 'A quick introduction', paragraphs: ["I'm Zhanibek, an iOS developer based in Almaty, Kazakhstan with more than four years of experience building and shipping native iOS applications. I've worked in teams from 3 to 20 people, remotely and on-site, and I'm comfortable owning a feature from the first design conversation to the App Store release.", 'I care about the parts of engineering that keep an app healthy long after launch: high test coverage, detailed documentation, and CI/CD pipelines that let the team move fast with confidence.'], facts: ['Almaty, Kazakhstan', 'iOS Developer', 'Swift · SwiftUI · UIKit'] },
     experience: { kicker: 'Work Experience', title: 'Where I have worked', jobs: englishJobs },
     skills: { kicker: 'Skills', title: 'Technologies I work with', groups: [{ label: 'iOS', skills: iosSkills }, { label: 'Tools and Other', skills: toolSkills }] },
-    education: { kicker: 'Education', title: 'My academic background', school: 'Kazakh-British Technical University', degree: 'Information Systems', gpa: 'GPA' },
-    contact: { kicker: 'Contact', title: 'Let us work together', text: "I'm open to new iOS opportunities and interesting projects. The fastest way to reach me is on Telegram or GitHub.", linkedin: 'LinkedIn' },
+    education: { kicker: 'Education', title: 'My academic background', school: 'Kazakh-British Technical University', degree: 'Information Systems' },
+    contact: { kicker: 'Contact', title: 'Let us work together', text: "I'm open to new iOS opportunities and interesting projects. The best way to reach me is on LinkedIn or GitHub.", linkedin: 'LinkedIn' },
     footer: 'Built with care in Almaty',
+    privacy: 'No cookies, no analytics, no data collected. Contact is by GitHub or LinkedIn only.',
   },
   ru: {
+    meta: { title: 'Жанибек Батырбеков — iOS-разработчик', description: 'Портфолио Жанибека Батырбекова, iOS-разработчика с опытом более 4 лет в Swift и SwiftUI.' },
     nav: { about: 'Обо мне', experience: 'Опыт', skills: 'Навыки', education: 'Образование', contact: 'Контакты' },
     hero: { availability: 'Открыт к новым возможностям', title: 'iOS-разработчик', tagline: 'iOS-разработчик с опытом более 4 лет. Работал в командах от 3 до 20 человек, удалённо и в офисе. Полностью понимаю процесс разработки iOS-приложений — от дизайна до релиза и дальнейшей поддержки — с высоким покрытием тестами, подробной документацией и CI/CD.', contact: 'Связаться со мной', github: 'GitHub' },
     highlights: ['Лет в iOS-разработке', 'Максимальный размер команды', 'Ускорение отрисовки графиков', 'Рост длительности сессии'],
@@ -58,11 +63,13 @@ export const translations: Record<Language, Translation> = {
       { role: 'iOS-стажёр', company: 'RBK Bank', period: 'Октябрь 2024 — Февраль 2025', summary: 'Прошёл стажировку в одном из крупнейших банков Казахстана.', points: ['Переписал 4 контроллера и 10 представлений при переходе с UIKit на SwiftUI, что помогло сэкономить время', 'Работал над офлайн-режимом, увеличив среднюю длительность пользовательской сессии на 16%', 'Поддерживал гибридную кодовую базу SwiftUI и UIKit, обеспечивая совместимость и постепенный переход на SwiftUI'] },
     ] },
     skills: { kicker: 'Навыки', title: 'Технологии, с которыми я работаю', groups: [{ label: 'iOS', skills: iosSkills }, { label: 'Инструменты и другое', skills: ['CocoaPods', 'SPM', 'SwiftLint', 'Git', 'CI/CD', 'Fastlane', 'Jira', 'Figma', 'Английский — C1'] }] },
-    education: { kicker: 'Образование', title: 'Моё образование', school: 'Казахстанско-Британский технический университет', degree: 'Информационные системы', gpa: 'GPA' },
-    contact: { kicker: 'Контакты', title: 'Давайте работать вместе', text: 'Я открыт к новым возможностям в iOS-разработке и интересным проектам. Быстрее всего со мной связаться в Telegram или найти меня на GitHub.', linkedin: 'LinkedIn' },
+    education: { kicker: 'Образование', title: 'Моё образование', school: 'Казахстанско-Британский технический университет', degree: 'Информационные системы' },
+    contact: { kicker: 'Контакты', title: 'Давайте работать вместе', text: 'Я открыт к новым возможностям в iOS-разработке и интересным проектам. Быстрее всего связаться со мной в LinkedIn или через GitHub.', linkedin: 'LinkedIn' },
     footer: 'Сделано с вниманием к деталям в Алматы',
+    privacy: 'Сайт не использует cookie и аналитику и не собирает данные. Связаться можно только через GitHub или LinkedIn.',
   },
   kk: {
+    meta: { title: 'Жәнібек Батырбеков — iOS әзірлеуші', description: 'Жәнібек Батырбековтың портфолиосы: Swift және SwiftUI бойынша 4 жылдан астам тәжірибесі бар iOS әзірлеуші.' },
     nav: { about: 'Мен туралы', experience: 'Жұмыс тәжірибесі', skills: 'Дағдылар', education: 'Білім', contact: 'Байланыс' },
     hero: { availability: 'Жаңа мүмкіндіктерге ашықпын', title: 'iOS әзірлеуші', tagline: '3-тен 20 адамға дейінгі командаларда қашықтан және кеңседе жұмыс істеген, 4 жылдан астам тәжірибесі бар iOS әзірлеуші. iOS қосымшасын дизайннан бастап іске қосу мен қолдауға дейін әзірлеу процесін жақсы түсінемін: жоғары тест қамтуы, толық құжаттама және CI/CD.', contact: 'Байланысу', github: 'GitHub' },
     highlights: ['iOS әзірлеу тәжірибесі', 'Ең үлкен команда көлемі', 'Графиктерді көрсету жылдамдығы', 'Сессия ұзақтығының өсуі'],
@@ -72,15 +79,9 @@ export const translations: Record<Language, Translation> = {
       { role: 'iOS тағылымгері', company: 'RBK Bank', period: 'Қазан 2024 — Ақпан 2025', summary: 'Қазақстандағы ірі банктердің бірінде тағылымдамадан өттім.', points: ['UIKit-тен SwiftUI-ге көшу кезінде 4 контроллер мен 10 көріністі қайта жазып, уақытты үнемдеуге көмектестім', 'Офлайн режимімен жұмыс істеп, пайдаланушы сессиясының орташа ұзақтығын 16%-ға арттырдым', 'SwiftUI және UIKit аралас код базасын қолдап, олардың үйлесімділігі мен SwiftUI-ге біртіндеп көшуді қамтамасыз еттім'] },
     ] },
     skills: { kicker: 'Дағдылар', title: 'Мен жұмыс істейтін технологиялар', groups: [{ label: 'iOS', skills: iosSkills }, { label: 'Құралдар және басқалары', skills: ['CocoaPods', 'SPM', 'SwiftLint', 'Git', 'CI/CD', 'Fastlane', 'Jira', 'Figma', 'Ағылшын тілі — C1'] }] },
-    education: { kicker: 'Білім', title: 'Академиялық білімім', school: 'Қазақстан-Британ техникалық университеті', degree: 'Ақпараттық жүйелер', gpa: 'GPA' },
-    contact: { kicker: 'Байланыс', title: 'Бірге жұмыс істейік', text: 'Мен iOS әзірлеудегі жаңа мүмкіндіктер мен қызықты жобаларға ашықпын. Маған Telegram арқылы хабарласуға немесе GitHub-тан табуға болады.', linkedin: 'LinkedIn' },
+    education: { kicker: 'Білім', title: 'Академиялық білімім', school: 'Қазақстан-Британ техникалық университеті', degree: 'Ақпараттық жүйелер' },
+    contact: { kicker: 'Байланыс', title: 'Бірге жұмыс істейік', text: 'Мен iOS әзірлеудегі жаңа мүмкіндіктер мен қызықты жобаларға ашықпын. Маған LinkedIn немесе GitHub арқылы хабарласуға болады.', linkedin: 'LinkedIn' },
     footer: 'Алматыда ұқыптылықпен жасалды',
+    privacy: 'Сайт cookie және аналитиканы қолданбайды, деректер жинамайды. Байланысу тек GitHub немесе LinkedIn арқылы.',
   },
 };
-
-export const highlights = [
-  { value: '4+', label: 'years' },
-  { value: '20', label: 'team' },
-  { value: '5×', label: 'faster' },
-  { value: '16%', label: 'growth' },
-];

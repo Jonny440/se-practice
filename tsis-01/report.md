@@ -260,13 +260,37 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 0fbc020
 
 The exact initial prompt:
 
 ```text
-(paste here)
+For all designs I ask you to make, have them be beautiful, not cookie cutter. Make webpages that are fully featured and worthy for production.
+
+By default, this template supports JSX syntax with Tailwind CSS classes, React hooks, and Lucide React for icons. Do not install other packages for UI themes, icons, etc unless absolutely necessary or I request them.
+
+Use icons from lucide-react for logos.
+
+Import project modules with the `@/` path alias, which maps to `src/` (e.g. `@/components/Foo` == `src/components/Foo`), instead of deep relative paths like `../../components/Foo`.
+
+---
+
+Build a personal portfolio website for Zhanibek Batyrbekov, a senior iOS developer with 4+ years of
+experience, aimed at recruiters. Sections: hero, about, work experience (timeline), skills (iOS /
+Tools and other groups), education, contact. Multilingual EN / RU / KK with a language switch in the
+header. Dark, modern single page, scroll-reveal animations, fully responsive. Contact through GitHub
+and LinkedIn only; no phone number.
 ```
+
+Note on the two blocks above: the first block is the project instruction that Bolt.new kept in
+`site/project/.bolt/prompt` and sent with every generation; the second is the scope it worked from,
+as recorded by the platform in `site/project/.bolt/memory.md` (product intent, sections, data on
+file). The free plan does not export the chat transcript, so the instruction file and the memory
+file are the exact artefacts I can preserve, and both are committed unchanged.
+
+The commit `0fbc020` holds that output as it was delivered, with one exception I must state: the
+delivered folder also contained `src/assets/1774704103337.png` (200 kB, never referenced by any
+import). I deleted it before that commit, so it is not in the history.
 
 ### 5.2 Clean-up of the generated code
 
@@ -275,11 +299,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Grep for every import and every export. `src/assets/1774704103337.png` (200 kB) was imported nowhere: removed. `export const highlights` at the end of `src/data.ts` repeated four numbers that `App.tsx` writes inline: removed. No dead component, no commented-out block, no empty file was left. |
+| Placeholder text | Searched for `Lorem`, `ipsum`, `John Doe`, `TODO`, `FIXME`, `your name`, `example.com` in `site/`: no match in the source. The generated `index.html` did carry the platform's own social-preview image (`https://bolt.new/static/og_default.png`) for `og:image` and `twitter:image`; I replaced those three tags with `og:title`, `og:description` and `og:type` about this site. The favicon pointed at `/vite.svg`, a file the project never had; I added `public/favicon.svg` and pointed the link at it. |
+| Fabricated claims | Read all three language dictionaries line by line against my own record. The claims (Owlpeer and RBK Bank, the periods, 5x faster charts, 40% fewer sync errors, 16% longer sessions, KBTU, Information Systems) are mine and I kept them. Two things were wrong and are now gone: the education card printed my **GPA (3.32)**, which the brief forbids publishing, and the contact text promised "the fastest way to reach me is on Telegram", but the page had no Telegram link, only GitHub and LinkedIn. The GPA block is removed; the sentence now names LinkedIn and GitHub, in all three languages. |
+| Exposed secrets | Searched `site/` for key patterns (`sk-`, `AIza`, `ghp_`, `AKIA`, `-----BEGIN PRIVATE KEY`, `xox`), for `.env` files and for `node_modules`/nested `.git`: no match, nothing committed. The only network calls the page makes are the Google Fonts stylesheet and its fonts. No hosting, platform or e-mail credential is in the repository. |
+| Unnecessary packages | `@supabase/supabase-js` was a dependency of the starter template and imported nowhere, for a site with no database and no login: removed with `npm uninstall`, which reported "removed 15 packages". The remaining runtime dependencies are `react`, `react-dom` and `lucide-react`. |
 
 ---
 
