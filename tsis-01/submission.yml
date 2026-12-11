@@ -1,0 +1,60 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Before you push:  python tests/validate_submission.py
+
+schema: 1
+assignment: "tsis-01"
+
+student:
+  name: Zhanibek Batyrbekov
+  student_id: 24B031689                    # fill your KBTU ID here (keep it out of site/)
+  group: "2208"
+  github: Jonny440
+
+assistant:
+  tool: Bolt.new for the site, Codex for the agentic review
+  model: not displayed
+
+site:
+  url: https://zhanibek.infinityfreeapp.com
+  final_commit: 1776532                  # the hash of the tagged tsis-01-release commit
+  release_tag: tsis-01-release
+  launch_date: 2026-12-11                   # fill YYYY-MM-DD when the HTTPS site answers
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 14
+  tests_passed: 11
+  exchanges: 4
+
+checker:
+  pass: 24
+  fail: 2
+  error: 0
+  commit: 1776532
+  known_fails: [A1, L8]
+
+review_findings:
+  # Three or more, each naming what it is about.
+  - "FR-02 / AC-04: the tab title and meta description stayed English after a language switch; now set from t.meta in the same effect that sets html[lang] - accepted"
+  - "NFR-03: the footer used slate-500 and slate-600 (3.96:1 and 2.48:1); changed to slate-400 (7.34:1) and re-measured - accepted"
+  - "index.html: the favicon pointed at /vite.svg, which did not exist; added public/favicon.svg and fixed the link - accepted"
+  - "package.json: @supabase/supabase-js was imported nowhere on a site with no database; removed, 15 packages dropped - accepted"
+  - "src/data.ts: splitting the dictionaries into lang/*.json was too much for a static host; kept one typed object, which fails tsc when a key is missing - corrected"
+  - "src/App.tsx contact section: a form with validation was rejected, because it would collect data the footer says is never collected, and there is no endpoint to submit it to"
+
+honesty:
+  free_plans_only: yes
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: yes
+  runs_unedited: yes
+  ai_usage_disclosed: yes
