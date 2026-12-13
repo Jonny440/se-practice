@@ -1,0 +1,13 @@
+diff --git a/sis-06/code/output.py b/sis-06/code/output.py
+index ef11d7e..fb50780 100644
+--- a/sis-06/code/output.py
++++ b/sis-06/code/output.py
+@@ -17,7 +17,7 @@ input{{width:110px}}button{{background:#233b50;color:white;cursor:pointer}}
+ <h2>Notebook / SKU DEMO-001</h2><div class="counts"><div>Available stock<strong id="stock">{state.stock}</strong></div>
+ <div>In your basket<strong id="basket">{state.basket}</strong></div></div>
+ <form method="post" action="/add"><label for="quantity">Quantity (whole units, 1–999999999)</label>
+-<input id="quantity" name="quantity" type="text" inputmode="decimal" value="1" maxlength="32" required>
++<input id="quantity" name="quantity" type="text" inputmode="decimal" value="1" maxlength="32">
+ <button type="submit">Add to basket</button></form>
+ <div class="status" role="status">{escape(message)}</div>
+ <small>One local demo basket. Restart the server to restore 5 units. No checkout or customer data.</small></main></html>'''

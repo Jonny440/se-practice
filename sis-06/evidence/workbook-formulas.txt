@@ -1,0 +1,3 @@
+Business rule reviewed for Basket!F10:F29: The feature contract rejects nonnumeric quantities; COUNT(cell)=0 distinguishes text and booleans from numeric spreadsheet input before any stock transfer.
+Formula checks passed (0 declared Active Selection ranges).
+Direct links passed (1 declared ranges).
