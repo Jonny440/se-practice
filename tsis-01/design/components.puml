@@ -1,0 +1,35 @@
+@startuml
+title TSIS #01 - component structure of the built site
+
+skinparam componentStyle rectangle
+
+package "Vite build" {
+  [index.html\n(static shell: lang, charset, title, favicon)] as HTML
+  [main.tsx\n(mounts React)] as MAIN
+}
+
+package "React app (src/)" {
+  [App.tsx\nheader, language switch, sections] as APP
+  component "Section / JobCard\n(presentational)" as SEC
+  [hooks.ts\nuseReveal, useScrolled] as HOOKS
+  database "data.ts\nprofile + translations kk / ru / en" as DATA
+}
+
+package "Static assets / external" {
+  [assets/profile-transparent.png] as IMG
+  [public/favicon.svg] as FAV
+  [Google Fonts: Inter] as FONT
+  [lucide-react icons\n(bundled at build)] as ICON
+}
+
+HTML --> MAIN : loads /src/main.tsx
+MAIN --> APP : renders
+APP --> SEC
+APP --> HOOKS : scroll reveal, sticky header state
+APP --> DATA : reads the active dictionary
+DATA --> APP : texts for document html[lang], title, meta description
+APP --> IMG
+HTML --> FAV
+HTML --> FONT
+APP --> ICON
+@enduml
